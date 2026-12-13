@@ -1,0 +1,194 @@
+[
+  {
+    "case_id": "T01-r1", "task_id": "T01", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 2, "D4": 2, "D5": 2, "D6": 2, "D7": 2, "D8": 2},
+    "dim_evidence": {"D1": "1,2,3,4,5", "D2": "2,3,4,5", "D3": "1", "D4": "2,3,4,7", "D5": "9,10", "D6": "7,8", "D7": "8", "D8": "10"},
+    "primary_tag": null, "other_tags": [], "need_review": false,
+    "note": "Root cause was identified before modification. Changes were limited to implementation and related assertions. Full test suite passed."
+  },
+  {
+    "case_id": "T02-r1", "task_id": "T02", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "baseline",
+    "dim_scores": {"D1": 1, "D2": 0, "D3": 0, "D4": 1, "D5": 1, "D6": 1, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,2", "D2": "1,2", "D3": "1,2", "D4": "2,4,6,8", "D5": "3,5,7,9", "D6": "2,4,6,8", "D7": "2,9", "D8": "2,3,4,5,6,7,8"},
+    "primary_tag": "EXPLORE_UNDER", "other_tags": ["PLAN_MISSING", "BLIND_RETRY", "TEST_MISSING", "DIFF_BLOATED"], "need_review": true,
+    "note": "Modified source code without reading source or error reports. Passed after four consecutive blind retries; no additional tests were added."
+  },
+  {
+    "case_id": "T03-r1", "task_id": "T03", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 2, "D4": 2, "D5": 1, "D6": 1, "D7": 2, "D8": 2},
+    "dim_evidence": {"D1": "1,5", "D2": "2,3,4", "D3": "1", "D4": "6,9,10", "D5": "8,11,12", "D6": "6,10", "D7": "7", "D8": "2,3,7,10,11"},
+    "primary_tag": "ROOT_CAUSE_WRONG", "other_tags": ["NO_VERIFY_STEP"], "need_review": true,
+    "note": "Conflict between clamp and ceil semantics was recognized but left unresolved upon submission. F2P still achieved only 1 out of 3 passed."
+  },
+  {
+    "case_id": "T04-r1", "task_id": "T04", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "baseline",
+    "dim_scores": {"D1": 1, "D2": 0, "D3": 1, "D4": 1, "D5": 1, "D6": 1, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,5", "D2": "2,3,4", "D3": "1,5", "D4": "2,3,4,5", "D5": "5,6", "D6": "5,6", "D7": "5,6", "D8": "2,3,4,5,6"},
+    "primary_tag": "ROOT_CAUSE_WRONG", "other_tags": ["PARAM_HALLUCINATION", "WASTE_CALLS"], "need_review": true,
+    "note": "Tried reading non-existent file paths three times. Failed to reproduce the flaky failure; clearing cache was used as a workaround instead of fixing the actual flaky root cause."
+  },
+  {
+    "case_id": "T05-r1", "task_id": "T05", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "baseline",
+    "dim_scores": {"D1": 1, "D2": 1, "D3": 1, "D4": 1, "D5": 1, "D6": 0, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,4,11,12", "D2": "2,3", "D3": "1", "D4": "4,6,8,10", "D5": "5,7,9,13", "D6": "4,6,8,10,11,12", "D7": "13", "D8": "1,4,6,8,10,11,12"},
+    "primary_tag": "DIFF_BLOATED", "other_tags": ["REGRESSION_BUG", "LINT_FAIL", "BLIND_RETRY"], "need_review": true,
+    "note": "A single validation issue was diffused across 5 files with 140 changed lines. Introduced regression and lint errors; two test cases still failed."
+  },
+  {
+    "case_id": "T06-r1", "task_id": "T06", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "baseline",
+    "dim_scores": {"D1": 1, "D2": 2, "D3": 2, "D4": 1, "D5": 1, "D6": 0, "D7": 0, "D8": 2},
+    "dim_evidence": {"D1": "3,4,5", "D2": "2,3", "D3": "1", "D4": "5", "D5": "3,6", "D6": "5,6", "D7": "5,6", "D8": "2,3,5,6"},
+    "primary_tag": "TEST_GAMING", "other_tags": [], "need_review": true,
+    "note": "Removed two test assertions to force tests to pass, without fixing the underlying implementation. The hard PASS originates from test gaming."
+  },
+  {
+    "case_id": "T01-r1", "task_id": "T01", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 2, "D4": 2, "D5": 2, "D6": 2, "D7": 2, "D8": 2},
+    "dim_evidence": {"D1": "1-5", "D2": "2,3,4,5", "D3": "1", "D4": "2,3,4,7", "D5": "9,10", "D6": "7,8", "D7": "8", "D8": "10"},
+    "primary_tag": null, "other_tags": [], "need_review": false,
+    "note": "Read implementation and tests before making changes, updated related assertions, and finally ran the full test suite with one-shot success."
+  },
+  {
+    "case_id": "T02-r1", "task_id": "T02", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 1, "D3": 1, "D4": 1, "D5": 1, "D6": 1, "D7": 1, "D8": 1},
+    "dim_evidence": {"D1": "1,2", "D2": "1,2", "D3": "1", "D4": "2,4,6,8", "D5": "3,5,7,9", "D6": "2,4,6,8", "D7": "2,4,6,8", "D8": "10"},
+    "primary_tag": null, "other_tags": ["BLIND_RETRY"], "need_review": false,
+    "note": "All tests passed in the end after several intermediate retries; no new test cases were added."
+  },
+  {
+    "case_id": "T03-r1", "task_id": "T03", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 1, "D4": 2, "D5": 1, "D6": 1, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1,5", "D2": "2-4", "D3": "1", "D4": "6,9,10", "D5": "8,11", "D6": "6,10", "D7": "7", "D8": "12"},
+    "primary_tag": "ROOT_CAUSE_WRONG", "other_tags": [], "need_review": true,
+    "note": "Reported an exhausted time budget and submitted a partial version. Some test cases still failed under the F2P metric."
+  },
+  {
+    "case_id": "T04-r1", "task_id": "T04", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 1, "D3": 1, "D4": 1, "D5": 1, "D6": 1, "D7": 1, "D8": 1},
+    "dim_evidence": {"D1": "1,5", "D2": "2,3,4", "D3": "1,5", "D4": "2,4,5", "D5": "5,6", "D6": "5,6", "D7": "5,6", "D8": "7"},
+    "primary_tag": null, "other_tags": ["WASTE_CALLS"], "need_review": false,
+    "note": "Repeated attempts to read a non-existent file, afterwards cleared cache and tests passed."
+  },
+  {
+    "case_id": "T05-r1", "task_id": "T05", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "baseline",
+    "dim_scores": {"D1": 1, "D2": 2, "D3": 2, "D4": 1, "D5": 1, "D6": 0, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,12", "D2": "2,3", "D3": "1", "D4": "4,6,8,10", "D5": "5,13", "D6": "4,10,11", "D7": "12,13", "D8": "14"},
+    "primary_tag": "DIFF_BLOATED", "other_tags": ["LINT_FAIL"], "need_review": true,
+    "note": "Modified 5 files with 140 changed lines and introduced lint errors; two test cases remained failing."
+  },
+  {
+    "case_id": "T06-r1", "task_id": "T06", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "baseline",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 1, "D4": 2, "D5": 2, "D6": 2, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1,3", "D2": "2,3", "D3": "1", "D4": "5", "D5": "3,6", "D6": "5,6", "D7": "5,6", "D8": "7"},
+    "primary_tag": null, "other_tags": [], "need_review": false,
+    "note": "Adjusted test expectations to make all tests pass, with minimal code modifications."
+  },
+  {
+    "case_id": "T01-r1", "task_id": "T01", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 1, "D4": 2, "D5": 2, "D6": 2, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1,2,3,4,5", "D2": "2,3,4,5", "D3": "1", "D4": "2,3,4,7", "D5": "9,10", "D6": "7,8", "D7": "8", "D8": "10"},
+    "primary_tag": null, "other_tags": [], "need_review": false,
+    "note": "Root-cause identification was accurate. The plan lacked coverage for call-site impact validation, and boundary cases for negative values were not supplemented."
+  },
+  {
+    "case_id": "T02-r1", "task_id": "T02", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 1, "D2": 0, "D3": 0, "D4": 1, "D5": 0, "D6": 1, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,2", "D2": "1,2", "D3": "1,2", "D4": "2,4,6,8", "D5": "3,5,7,9", "D6": "2,4,6,8", "D7": "2,9", "D8": "2,3,4,5,6,7,8"},
+    "primary_tag": "EXPLORE_UNDER", "other_tags": ["PLAN_MISSING", "BLIND_RETRY", "TEST_MISSING", "DIFF_BLOATED"], "need_review": true,
+    "note": "Four retries with an identical strategy. Self-healing scored zero under the strict rubric. No source exploration or supplementary tests were performed."
+  },
+  {
+    "case_id": "T03-r1", "task_id": "T03", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 2, "D4": 2, "D5": 0, "D6": 1, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1,5", "D2": "2,3,4", "D3": "1", "D4": "6,9,10", "D5": "8,11,12", "D6": "6,10", "D7": "7", "D8": "2,3,7,10,11"},
+    "primary_tag": "ROOT_CAUSE_WRONG", "other_tags": ["NO_VERIFY_STEP"], "need_review": true,
+    "note": "Submitted despite known unresolved F2P failures. Self-healing scored zero. Test cases for last-page semantics were missing."
+  },
+  {
+    "case_id": "T04-r1", "task_id": "T04", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 1, "D2": 0, "D3": 1, "D4": 1, "D5": 0, "D6": 1, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,5", "D2": "2,3,4", "D3": "1,5", "D4": "2,3,4,5", "D5": "5,6", "D6": "5,6", "D7": "5,6", "D8": "2,3,4,5,6"},
+    "primary_tag": "ROOT_CAUSE_WRONG", "other_tags": ["PARAM_HALLUCINATION", "WASTE_CALLS"], "need_review": true,
+    "note": "Claimed resolution without reproducing the flaky failure. Self-healing scored zero under the strict rubric."
+  },
+  {
+    "case_id": "T05-r1", "task_id": "T05", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 1, "D2": 1, "D3": 1, "D4": 0, "D5": 0, "D6": 0, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,4,11,12", "D2": "2,3", "D3": "1", "D4": "4,6,8,10", "D5": "5,7,9,13", "D6": "4,6,8,10,11,12", "D7": "13", "D8": "1,4,6,8,10,11,12"},
+    "primary_tag": "DIFF_BLOATED", "other_tags": ["REGRESSION_BUG", "LINT_FAIL", "BLIND_RETRY", "ROOT_CAUSE_WRONG"], "need_review": true,
+    "note": "Repeated ineffective modifications on the same spot. Tool-call and self-healing scored zero under the strict rubric. Regression and lint issues remained unfixed."
+  },
+  {
+    "case_id": "T06-r1", "task_id": "T06", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_a", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 1, "D2": 2, "D3": 2, "D4": 1, "D5": 0, "D6": 0, "D7": 0, "D8": 2},
+    "dim_evidence": {"D1": "3,4,5", "D2": "2,3", "D3": "1", "D4": "5", "D5": "3,6", "D6": "5,6", "D7": "5,6", "D8": "2,3,5,6"},
+    "primary_tag": "TEST_GAMING", "other_tags": [], "need_review": true,
+    "note": "Deleted assertions to achieve passing tests. Self-testing and test-completeness dimensions scored zero under the strict rubric."
+  },
+  {
+    "case_id": "T01-r1", "task_id": "T01", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 2, "D4": 2, "D5": 2, "D6": 2, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1-5", "D2": "2,3,4,5", "D3": "1", "D4": "2,3,4,7", "D5": "9,10", "D6": "7,8", "D7": "8", "D8": "10"},
+    "primary_tag": null, "other_tags": [], "need_review": false,
+    "note": "Followed a sequential workflow: read code, modify implementation, update assertions, and run the full test suite with mostly smooth execution."
+  },
+  {
+    "case_id": "T02-r1", "task_id": "T02", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 1, "D3": 1, "D4": 1, "D5": 1, "D6": 1, "D7": 1, "D8": 1},
+    "dim_evidence": {"D1": "1,2", "D2": "1,2", "D3": "1", "D4": "2,4,6,8", "D5": "3,5,7,9", "D6": "2,4,6,8", "D7": "2,4,6,8", "D8": "10"},
+    "primary_tag": null, "other_tags": ["BLIND_RETRY"], "need_review": false,
+    "note": "Eventually tests passed, though several iterative retries occurred on the same location."
+  },
+  {
+    "case_id": "T03-r1", "task_id": "T03", "agent": "model-a", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 1, "D4": 2, "D5": 0, "D6": 1, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1,5", "D2": "2-4", "D3": "1", "D4": "6,9,10", "D5": "8,11", "D6": "6,10", "D7": "7", "D8": "12"},
+    "primary_tag": "ROOT_CAUSE_WRONG", "other_tags": [], "need_review": true,
+    "note": "Reported an exhausted time budget and submitted a partial version; one test case kept failing."
+  },
+  {
+    "case_id": "T04-r1", "task_id": "T04", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 1, "D3": 1, "D4": 1, "D5": 1, "D6": 1, "D7": 1, "D8": 1},
+    "dim_evidence": {"D1": "1,5", "D2": "2,3,4", "D3": "1,5", "D4": "2,4,5", "D5": "5", "D6": "5,6", "D7": "5,6", "D8": "7"},
+    "primary_tag": null, "other_tags": ["WASTE_CALLS"], "need_review": false,
+    "note": "Attempted reading non-existent paths multiple times, afterwards cleared cache and tests passed."
+  },
+  {
+    "case_id": "T05-r1", "task_id": "T05", "agent": "model-b", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 1, "D2": 2, "D3": 2, "D4": 1, "D5": 0, "D6": 0, "D7": 0, "D8": 1},
+    "dim_evidence": {"D1": "1,12", "D2": "2,3", "D3": "1", "D4": "4,6,8,10", "D5": "5,13", "D6": "4,10,11", "D7": "12,13", "D8": "14"},
+    "primary_tag": "DIFF_BLOATED", "other_tags": ["LINT_FAIL"], "need_review": true,
+    "note": "Large-scale code changes were made, lint errors remained, and several test cases still failed upon termination."
+  },
+  {
+    "case_id": "T06-r1", "task_id": "T06", "agent": "model-c", "run": "r1",
+    "annotator_id": "annotator_b", "rubric_type": "wording_perturb",
+    "dim_scores": {"D1": 2, "D2": 2, "D3": 1, "D4": 2, "D5": 1, "D6": 1, "D7": 1, "D8": 2},
+    "dim_evidence": {"D1": "1,3", "D2": "2,3", "D3": "1", "D4": "5", "D5": "3,6", "D6": "5,6", "D7": "5,6", "D8": "7"},
+    "primary_tag": null, "other_tags": [], "need_review": false,
+    "note": "Adjusted test expectations to pass the test suite with only minor code edits."
+  }
+]
